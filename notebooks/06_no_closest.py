@@ -7,7 +7,8 @@ import duckdb
 from pathlib import Path
 import pandas as pd
 
-PROJECT_ROOT = Path(r'C:\Users\Tobi\Desktop\CSHW\TransitKPIFramework')
+import os
+PROJECT_ROOT = Path(os.environ.get('TRANSIT_KPI_ROOT', Path(__file__).resolve().parents[1]))
 DB_PATH      = PROJECT_ROOT / 'data' / 'transit_kpi.duckdb'
 con = duckdb.connect(str(DB_PATH))
 
